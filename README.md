@@ -1,8 +1,8 @@
 <div align="center">
 
-# VanishKit
+<img src="docs/hero.png" alt="VanishKit — on-device, destructive, measurably irreversible privacy redaction" width="900" />
 
-**Destructive, measurably irreversible privacy redaction — entirely on the user's device.**
+# VanishKit
 
 <em>A small, framework-agnostic, free/libre library that removes faces and people from images,<br/>
 video and the live camera with <b>no upload, no server, no account</b>. Its default is not a blur you can<br/>
@@ -24,6 +24,8 @@ undo — it is a destructive overwrite whose irreversibility is <b>measured and 
 
 <a href="#why">Why</a> · <a href="#what">What it is</a> · <a href="#modes">Redaction modes</a> · <a href="#architecture">Architecture</a> · <a href="#research">The research</a> · <a href="#provenance">Model provenance</a> · <a href="#roadmap">Roadmap</a> · <a href="#license">License</a>
 
+<sub>Sections below are collapsed — click a heading to expand.</sub>
+
 </div>
 
 > **Status — pre-release scaffold.** This repository is the public, AGPL-3.0 home of the VanishKit
@@ -40,7 +42,10 @@ undo — it is a destructive overwrite whose irreversibility is <b>measured and 
 ---
 
 <a id="why"></a>
-![Why this exists](https://img.shields.io/badge/Why_this_exists-141820?style=for-the-badge&labelColor=0b0f14)
+<details>
+<summary><img src="https://img.shields.io/badge/Why_this_exists-141820?style=for-the-badge&labelColor=0b0f14" alt="Why this exists" /></summary>
+
+<br/>
 
 The blur and pixelate redaction common in today's tools is **computationally reversible**. This is
 not an opinion — it is measured in the literature:
@@ -62,10 +67,15 @@ cannot.
 > *not* our contribution. The two open, currently unmeasured questions are where real systems still
 > leak, and those are exactly what VanishKit exists to measure.
 
+</details>
+
 ---
 
 <a id="what"></a>
-![What it is](https://img.shields.io/badge/What_it_is-141820?style=for-the-badge&labelColor=0b0f14)
+<details>
+<summary><img src="https://img.shields.io/badge/What_it_is-141820?style=for-the-badge&labelColor=0b0f14" alt="What it is" /></summary>
+
+<br/>
 
 A reusable core, not an app. It is designed to be embedded — in browser extensions,
 video-conferencing pipelines, CMS upload filters and research tooling — and is small enough to run
@@ -83,10 +93,15 @@ offline as part of the open web stack.
   [provenance](#provenance)). This is the strongest guarantee in the project: the privacy core is
   FLOSS independent of any model-licensing question.
 
+</details>
+
 ---
 
 <a id="modes"></a>
-![Redaction modes — stated honestly](https://img.shields.io/badge/Redaction_modes-141820?style=for-the-badge&labelColor=0b0f14)
+<details>
+<summary><img src="https://img.shields.io/badge/Redaction_modes-141820?style=for-the-badge&labelColor=0b0f14" alt="Redaction modes — stated honestly" /></summary>
+
+<br/>
 
 VanishKit is honest about what each mode can and cannot promise. Only `solid` is the default, because
 only `solid` carries a reconstruction-resistance guarantee for its interior.
@@ -100,10 +115,15 @@ only `solid` carries a reconstruction-resistance guarantee for its interior.
 The research below is precisely about the places `solid` does **not** trivially hold: the mask
 **edge** and **motion**.
 
+</details>
+
 ---
 
 <a id="architecture"></a>
-![Architecture](https://img.shields.io/badge/Architecture-141820?style=for-the-badge&labelColor=0b0f14)
+<details>
+<summary><img src="https://img.shields.io/badge/Architecture-141820?style=for-the-badge&labelColor=0b0f14" alt="Architecture" /></summary>
+
+<br/>
 
 The pipeline is a detector feeding a destructive fill, wrapped in a fail-closed guard. The redaction
 path uses **no recognizer** — which is what makes the research benchmark (a recognizer-based attack)
@@ -131,10 +151,15 @@ flowchart TD
 
 Full data flow, the fail-safe invariant and the trust boundary: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
+</details>
+
 ---
 
 <a id="research"></a>
-![The research — what gets measured](https://img.shields.io/badge/The_research_·_measured_not_asserted-1f7a33?style=for-the-badge&labelColor=0b0f14)
+<details>
+<summary><img src="https://img.shields.io/badge/The_research_·_measured_not_asserted-1f7a33?style=for-the-badge&labelColor=0b0f14" alt="The research — what gets measured" /></summary>
+
+<br/>
 
 The central deliverable is not the fill — it is a public, falsifiable way for anyone to verify (or
 refute) the guarantees. Two artifacts that do not exist today:
@@ -150,10 +175,15 @@ refute) the guarantees. Two artifacts that do not exist today:
    pixel versus head velocity, with and without grow-only prediction — turning today's unmeasured
    in-code motion constants into measured data.
 
+</details>
+
 ---
 
 <a id="provenance"></a>
-![Model provenance — FLOSS, verified](https://img.shields.io/badge/Model_provenance_·_FLOSS_verified-141820?style=for-the-badge&labelColor=0b0f14)
+<details>
+<summary><img src="https://img.shields.io/badge/Model_provenance_·_FLOSS_verified-141820?style=for-the-badge&labelColor=0b0f14" alt="Model provenance — FLOSS, verified" /></summary>
+
+<br/>
 
 A weight's code license is not its *model* license. VanishKit ships only models whose **weights** are
 FLOSS, behind a pluggable detector/embedder interface. Full per-weight audit:
@@ -168,10 +198,15 @@ Non-commercial / research-only weights (e.g. AdaFace, InsightFace `buffalo_*`, G
 **excluded** from the shipped defaults. Research-only recognizers appear in the benchmark harness as a
 *measurement oracle only* — never as a shipped runtime dependency.
 
+</details>
+
 ---
 
 <a id="roadmap"></a>
-![Roadmap](https://img.shields.io/badge/Roadmap-141820?style=for-the-badge&labelColor=0b0f14)
+<details>
+<summary><img src="https://img.shields.io/badge/Roadmap-141820?style=for-the-badge&labelColor=0b0f14" alt="Roadmap" /></summary>
+
+<br/>
 
 | | Milestone | Output |
 |---|---|---|
@@ -181,10 +216,15 @@ Non-commercial / research-only weights (e.g. AdaFace, InsightFace `buffalo_*`, G
 | M4 | Per-frame leak-rate-under-motion curves | measured data replacing in-code constants |
 | M5 | Accuracy × latency × size Pareto | CI-reproducible measurement across WASM / WebGPU |
 
+</details>
+
 ---
 
 <a id="license"></a>
-![License](https://img.shields.io/badge/License-AGPL--3.0-1f7a33?style=for-the-badge&labelColor=0b0f14)
+<details>
+<summary><img src="https://img.shields.io/badge/License-AGPL--3.0-1f7a33?style=for-the-badge&labelColor=0b0f14" alt="License" /></summary>
+
+<br/>
 
 VanishKit is licensed under the **GNU Affero General Public License v3.0** — see [`LICENSE`](LICENSE).
 
@@ -193,6 +233,8 @@ a separate commercial license ("sell exceptions") to organisations that cannot u
 mechanism that funds continued maintenance without closing the commons. Contributions are accepted
 under a Developer Certificate of Origin with an explicit relicensing grant so this remains possible;
 see [`CONTRIBUTING.md`](CONTRIBUTING.md). Security posture: [`SECURITY.md`](SECURITY.md).
+
+</details>
 
 ---
 
