@@ -2,8 +2,6 @@
 
 <img src="docs/hero.png" alt="VanishKit — on-device, destructive, measurably irreversible privacy redaction" width="900" />
 
-# VanishKit
-
 <em>A small, framework-agnostic, free/libre library that removes faces and people from images,<br/>
 video and the live camera with <b>no upload, no server, no account</b>. Its default is not a blur you can<br/>
 undo — it is a destructive overwrite whose irreversibility is <b>measured and falsifiable</b>, not asserted.</em>
@@ -157,7 +155,7 @@ Full data flow, the fail-safe invariant and the trust boundary: [`docs/ARCHITECT
 
 <a id="research"></a>
 <details>
-<summary><img src="https://img.shields.io/badge/The_research_·_measured_not_asserted-1f7a33?style=for-the-badge&labelColor=0b0f14" alt="The research — what gets measured" /></summary>
+<summary><img src="https://img.shields.io/badge/The_research_·_measured_not_asserted-141820?style=for-the-badge&labelColor=0b0f14" alt="The research — what gets measured" /></summary>
 
 <br/>
 
@@ -222,7 +220,7 @@ Non-commercial / research-only weights (e.g. AdaFace, InsightFace `buffalo_*`, G
 
 <a id="license"></a>
 <details>
-<summary><img src="https://img.shields.io/badge/License-AGPL--3.0-1f7a33?style=for-the-badge&labelColor=0b0f14" alt="License" /></summary>
+<summary><img src="https://img.shields.io/badge/License-141820?style=for-the-badge&labelColor=0b0f14" alt="License" /></summary>
 
 <br/>
 
