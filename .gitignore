@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Model weights (fetched at build/run time, never committed)
+*.onnx
+*.task
+*.tflite
+weights/
+models/*.bin
+
+# Benchmark data and artifacts (may contain faces — never commit)
+benchmark/data/
+benchmark/out/
+*.mp4
+*.webm
+
+# Environment and secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.log
+coverage/
+.cache/
