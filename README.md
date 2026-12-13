@@ -127,9 +127,25 @@ The pipeline is a detector feeding a destructive fill, wrapped in a fail-closed 
 path uses **no recognizer** — which is what makes the research benchmark (a recognizer-based attack)
 non-circular by construction.
 
-<p align="center">
-  <img src="docs/architecture.png" width="760" alt="VanishKit pipeline. A frame enters a detector-present-and-fresh check. On yes it flows through the region model (grow-only, motion-hardened), a hard-alpha edge (no feathered leak band) and the destructive fill (solid / blur / pixelate) to frame out. On no, stale or error the guard fails closed and redacts the whole frame, then joins frame out. Frame out optionally feeds an on-device re-ID gallery holding 512-d vectors only, never a face image." />
-</p>
+```mermaid
+flowchart TD
+    I[frame in] --> D{detector present<br/>and fresh?}
+    D -->|"&nbsp;&nbsp;no / stale / error&nbsp;&nbsp;"| FC[fail-closed:<br/>redact whole frame]
+    D -->|"&nbsp;&nbsp;yes&nbsp;&nbsp;"| R[region model<br/>grow-only, motion-hardened]
+    R --> H[hard-alpha edge<br/>no feathered leak band]
+    H --> F[destructive fill<br/>solid · blur · pixelate]
+    F --> O[frame out]
+    FC --> O
+
+    O -. "&nbsp;&nbsp;optional, on-device&nbsp;&nbsp;" .-> G[(re-ID gallery<br/>512-d vectors only<br/>never a face image)]
+
+    classDef safe fill:#13231a,stroke:#2ea043,color:#d7ddd6;
+    classDef core fill:#161c24,stroke:#4f6f5b,color:#cbd3cb;
+    classDef warn fill:#2a2113,stroke:#d8a44a,color:#e9e0cf;
+    class FC,H safe;
+    class R,F core;
+    class D warn;
+```
 
 Full data flow, the fail-safe invariant and the trust boundary: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
